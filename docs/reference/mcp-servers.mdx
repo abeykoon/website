@@ -452,7 +452,7 @@ OpenRiti ships with pre-created OAuth applications in the default ThunderID iden
 
 These default applications eliminate the need to manually create OAuth apps for common setups.
 
-The Portal MCP server accepts only tokens that identify a user, so use the browser-based `user_mcp_client` for it. A `client_credentials` token from `service_mcp_client` is rejected. The identity provider must also know the Portal MCP server URL as a resource server. The k3d setup registers `http://openriti.localhost:8080/api/mcp-actions/v1` in ThunderID when the portal is installed. For other setups, see [Portal MCP Login](../platform-engineer-guide/backstage-configuration.mdx#portal-mcp-login).
+The Portal MCP server accepts only tokens that identify a user, so use the browser-based `user_mcp_client` for it. A `client_credentials` token from `service_mcp_client` is rejected. The identity provider must also know the Portal MCP server URL as a resource server. The k3d setup registers `http://openriti.localhost:8080/api/mcp-actions/v1` in ThunderID and turns this login on when the portal is installed. Other setups have to turn it on: see [Portal MCP Login](../platform-engineer-guide/backstage-configuration.mdx#portal-mcp-login).
 
 ## Next Steps
 

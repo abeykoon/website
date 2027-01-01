@@ -163,7 +163,7 @@ See [Identity Provider Configuration](./identity-configuration.mdx) for detailed
 
 The portal serves a [Portal MCP server](../reference/mcp-servers.mdx#portal-mcp-server) at `<backstage.baseUrl>/api/mcp-actions/v1`. MCP clients sign in to it with an access token from the OpenRiti identity provider, the same login as the Control Plane and Observability Plane MCP servers. The portal checks the token against `security.oidc`, then calls the identity provider's userinfo endpoint to find the user, and the MCP tools run as that user.
 
-This is on whenever `security.enabled` is `true`:
+This is off by default. To turn it on, set the userinfo endpoint and enable it (`security.enabled` must be `true`):
 
 ```yaml
 security:
@@ -180,8 +180,8 @@ backstage:
 
 | Field                                  | Description                                                                                                   | Default |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------- |
-| `security.oidc.userinfoUrl`            | The identity provider's userinfo endpoint, used to find the user behind a token.                              | —       |
-| `backstage.auth.mcpIdpLogin.enabled`   | Accept identity provider tokens on the Portal MCP server. Set to `false` to accept only portal-issued tokens. | `true`  |
+| `security.oidc.userinfoUrl`            | The identity provider's userinfo endpoint, used to find the user behind a token. Required when this is on.    | —       |
+| `backstage.auth.mcpIdpLogin.enabled`   | Accept identity provider tokens on the Portal MCP server. When `false`, it accepts only portal-issued tokens. | `false` |
 | `backstage.auth.mcpIdpLogin.audiences` | Token audiences to accept. Leave empty to accept any audience from the issuer.                                | `[]`    |
 
 The identity provider must also know the Portal MCP server URL as a resource server (an API resource or audience, depending on the provider), or it refuses to issue a token for it. The k3d setup registers `http://openriti.localhost:8080/api/mcp-actions/v1` in ThunderID when the portal is installed. Register your own URL for other setups.
